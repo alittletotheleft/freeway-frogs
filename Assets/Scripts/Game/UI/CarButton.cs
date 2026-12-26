@@ -20,6 +20,7 @@ public class CarButton : MonoBehaviour
 
     private Button button;
     private bool isCooldown;
+    private Coroutine cooldownRoutine;
 
     private void Awake()
     {
@@ -64,7 +65,12 @@ public class CarButton : MonoBehaviour
     private void Update()
     {
         if (car == null) return;
-        UpdateDisplay();
+
+        if (moneyText != null) 
+            moneyText.SetText($"{car.GetCost()}");
+        
+        if (!isCooldown && cooldownText != null)
+            cooldownText.SetText($"{car.GetCooldown():F1}");
 
         if (!isCooldown && button != null)
         {
@@ -81,9 +87,23 @@ public class CarButton : MonoBehaviour
         OnCarSelect.Invoke(car.gameObject, OnSelectComplete);
     }
 
+    public void TriggerCooldown()
+    {
+        if (car == null) return;
+        
+        bool isUnlocked = gameState != null && gameState.Waves >= waveUnlock;
+        if (!isUnlocked) return;
+
+        if (cooldownRoutine != null)
+        {
+            StopCoroutine(cooldownRoutine);
+        }
+        cooldownRoutine = StartCoroutine(StartCooldown());
+    }
+
     private void OnSelectComplete()
     {
-        StartCoroutine(StartCooldown());
+        TriggerCooldown();
     }
 
     private IEnumerator StartCooldown()
@@ -102,13 +122,6 @@ public class CarButton : MonoBehaviour
         if (button != null) button.interactable = true;
         if (cooldownText != null) cooldownText.SetText($"{car.GetCooldown():F1}");
         isCooldown = false;
+        cooldownRoutine = null;
     }
-
-    // private void OnDrawGizmos()
-    // {
-    //     if (car == null) return;
-    //     if (titleText != null) titleText.SetText($"{car.GetName()}");
-    //     if (moneyText != null) moneyText.SetText($"$: {car.GetCost()}");
-    //     if (cooldownText != null) cooldownText.SetText($"C: {car.GetCooldown():F1}");
-    // }
 }
