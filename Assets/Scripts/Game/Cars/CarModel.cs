@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public enum ModelSize
 {
@@ -31,6 +32,7 @@ public class CarModel : ScriptableObject
     public string modelName = "Lightning Mcqueen";
     public ModelSize size = ModelSize.Medium;
     public ModelSpeed speedType =  ModelSpeed.Normal;
+    public Sprite carSprite;
     
     [Header("Gameplay")]
     public int cost = 100;
@@ -45,7 +47,7 @@ public class CarModel : ScriptableObject
     private readonly int[,] damageMatrix =
     {
         {0, 0, 70},
-        {0, 50, 85},
+        {0, 50, 90},
         {0, 60, 120},
         {50, 90, 140}
     };

@@ -15,8 +15,9 @@ MonoBehaviour:
   modelName: Truck
   size: 2
   speedType: 1
+  carSprite: {fileID: 3465286685962602723, guid: 631fb597b0381cc48b12ba8082bd0a19, type: 3}
   cost: 300
-  cooldown: 13
+  cooldown: 12
   pathTrajectory: {fileID: 1170575237593212978, guid: b7178ca5ae8b5bc4eb782708dd3f1c24, type: 3}
   pathOffset: {x: 0, y: 0, z: -8.5}
   pointSpeeds: []

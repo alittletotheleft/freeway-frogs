@@ -15,6 +15,7 @@ MonoBehaviour:
   modelName: Normal
   size: 1
   speedType: 2
+  carSprite: {fileID: -6470460504253458178, guid: 2afc365714983c5499262cb4f733be2f, type: 3}
   cost: 100
   cooldown: 4
   pathTrajectory: {fileID: 3278024416375318375, guid: e32a3ca9908481047adc429c2acc5f11, type: 3}

@@ -15,7 +15,8 @@ MonoBehaviour:
   modelName: Taxi
   size: 1
   speedType: 1
-  cost: 200
+  carSprite: {fileID: -4178046375966092550, guid: a7d68901c392e184facf62eecd36fad2, type: 3}
+  cost: 150
   cooldown: 5
   pathTrajectory: {fileID: 1170575237593212978, guid: f106888579472a540a8dbfcd1a5f3d76, type: 3}
   pathOffset: {x: 0, y: 0, z: -8.5}
