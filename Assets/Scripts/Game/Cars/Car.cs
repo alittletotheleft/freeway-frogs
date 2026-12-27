@@ -76,7 +76,7 @@ public class Car : MonoBehaviour
             IDamageable frog = other.GetComponentInParent<IDamageable>();
             frog?.Damage(damage);
             Debug.Log($"Frog hit w/ dmg: {damage} at speed: {moveSpeed}");
-            AudioSource.PlayClipAtPoint(bonkSFX, Camera.main.transform.position, bonkVol);
+            AudioManager.Instance.PlaySFX(bonkSFX, bonkVol);
         }
 
         if (other.CompareTag("Car"))
@@ -140,8 +140,8 @@ public class Car : MonoBehaviour
         ParticleSystem.MainModule main = explosion.main;
         main.stopAction = ParticleSystemStopAction.Destroy;
         explosion.Play();
-
-        AudioSource.PlayClipAtPoint(explosionSFX, Camera.main.transform.position, explosionVol);
+        
+        AudioManager.Instance.PlaySFX(explosionSFX, explosionVol);
     }
 
     public void DestroySelf()

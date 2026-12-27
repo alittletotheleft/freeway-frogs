@@ -20,7 +20,7 @@ AudioMixerController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SFX
+  m_Name: Master
   m_OutputGroup: {fileID: 0}
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
@@ -29,7 +29,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: e07d3579a8563134894b00ad098a879a
+    name: MasterVolume
+  - guid: 9bf4304fc773cde4eb4ae418be005285
+    name: MusicVolume
+  - guid: 4692d28607dd5c44f99076a1c22b3a62
+    name: SFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - 79ba11c12d625034ea648e86dfb1046f
