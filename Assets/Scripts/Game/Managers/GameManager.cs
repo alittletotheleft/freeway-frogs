@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
         gameState.FrogsKilled = 0;
     
         gameState.IsGameOver = false;
+        gameState.IsPaused = false; 
         gameState.IsGameRunning = true;
         StartNextWave();
     }
