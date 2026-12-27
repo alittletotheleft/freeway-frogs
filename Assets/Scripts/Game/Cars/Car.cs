@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-// using System.Diagnostics;
+using UnityEngine.UI;
 
 public class Car : MonoBehaviour
 {
@@ -11,6 +11,7 @@ public class Car : MonoBehaviour
     [SerializeField] private CommunityStat carDamage;
     [SerializeField] private CommunityStat carCost;
     [SerializeField] private CommunityStat carCooldown;
+    [SerializeField] private int waveUnlock = 0;
     [SerializeField] private ParticleSystem explosionParticle;
     [SerializeField] private AudioClip bonkSFX;
     [Range(0f,1f)]
@@ -30,6 +31,10 @@ public class Car : MonoBehaviour
     private Vector3[] positions;
     private int currentPoint;
     private Dictionary<int, ModelSpeed> speedChanges;
+
+    public CarModel Model => model;
+    public int WaveUnlock => waveUnlock;
+    public int GetWaveUnlock() => waveUnlock;
 
     private void Start()
     {
@@ -66,13 +71,12 @@ public class Car : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        
         if (other.CompareTag("Frog"))
         {
             IDamageable frog = other.GetComponentInParent<IDamageable>();
             frog?.Damage(damage);
             Debug.Log($"Frog hit w/ dmg: {damage} at speed: {moveSpeed}");
-            AudioSource.PlayClipAtPoint(bonkSFX, Camera.main.transform.position, bonkVol);
+            AudioManager.Instance.PlaySFX(bonkSFX, bonkVol);
         }
 
         if (other.CompareTag("Car"))
@@ -86,7 +90,6 @@ public class Car : MonoBehaviour
             otherCar.hasExploded = true;
             hasExploded = true;
 
-            // Large vehicle colisions rewards bigger explosions and damage
             float explosionRadius;
             int explosionDamage;
             if (otherCar.GetSize() == ModelSize.Large || GetSize() == ModelSize.Large)
@@ -137,8 +140,8 @@ public class Car : MonoBehaviour
         ParticleSystem.MainModule main = explosion.main;
         main.stopAction = ParticleSystemStopAction.Destroy;
         explosion.Play();
-
-        AudioSource.PlayClipAtPoint(explosionSFX, Camera.main.transform.position, explosionVol);
+        
+        AudioManager.Instance.PlaySFX(explosionSFX, explosionVol);
     }
 
     public void DestroySelf()
@@ -153,12 +156,10 @@ public class Car : MonoBehaviour
 
     private void InitializeTracjectory()
     {
-        // initialize points
         pointCounts = model.pathTrajectory.positionCount;
         positions = new Vector3[pointCounts];
         model.pathTrajectory.GetPositions(positions);
 
-        // point positions
         for (int i = 0; i < positions.Length; i++)
             positions[i] = transform.TransformPoint(positions[i] + model.pathOffset);
         
@@ -170,22 +171,18 @@ public class Car : MonoBehaviour
 
     private void FollowTrajectory()
     {
-        
-        // dynamic speed
         if (speedChanges.TryGetValue(currentPoint, out ModelSpeed newSpeed))
         {
             moveSpeed = GetComputedSpeed(model.GetSpeed(newSpeed));
-            damage = GetComputedDamage(newSpeed); // update correspoinding damage
+            damage = GetComputedDamage(newSpeed);
         }
         
-        // movement
         Vector3 targetPoint = positions[currentPoint];
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPoint,
             moveSpeed * Time.deltaTime);
 
-        // rotation
         Vector3 direction = targetPoint - transform.position;
         if (direction != Vector3.zero)
         {
@@ -196,13 +193,12 @@ public class Car : MonoBehaviour
                 rotationSpeed * Time.deltaTime);
         }
 
-        // point indexing
         if (Vector3.Distance(transform.position, targetPoint) < 0.1f)
         {
             if (currentPoint < positions.Length - 1)
                 currentPoint++;
             else
-                moveCar = MoveStraight; // path finished
+                moveCar = MoveStraight;
         }
     }
     
@@ -230,6 +226,11 @@ public class Car : MonoBehaviour
     {
         return model.size;
     }
+
+    public Sprite GetCarSprite()
+    {
+        return model.carSprite;
+    }
     
     public int GetComputedDamage()
     {
@@ -239,7 +240,7 @@ public class Car : MonoBehaviour
     public int GetComputedDamage(ModelSpeed speed)
     {
         float dmg = model.GetDamage(speed);
-        if (model.modelName == "Drunk Driver") dmg *= 0.75f; // i aint making a whole child class just for this
+        if (model.modelName == "Drunk Driver") dmg *= 0.75f;
         if (model.modelName == "Wheel") dmg *= 0.4f;
         return Mathf.RoundToInt(dmg * (1 + 0.15f * carDamage.Level));
     }
@@ -258,5 +259,4 @@ public class Car : MonoBehaviour
     {
         return model.pathOffset;
     }
-
 }

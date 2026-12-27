@@ -12,6 +12,7 @@ public class GameState : ScriptableObject
     private int frogLevel;
     
     public bool IsGameOver { get; set; }
+    public bool IsPaused { get; set; } 
     public int FrogsKilled { get; set; }
     
     public State State

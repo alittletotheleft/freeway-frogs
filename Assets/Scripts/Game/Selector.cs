@@ -32,9 +32,11 @@ public class Selector : MonoBehaviour
 
     private void Update()
     {
-        if (!gameState.IsGameRunning)
+        // Don't show ghost or place cars if game isn't running or if paused
+        if (!gameState.IsGameRunning || gameState.IsPaused)
         {
-            if (isPlacing) UnselectCar();
+            if (testCarGhost.activeSelf) testCarGhost.SetActive(false);
+            if (trajectoryInstance != null && trajectoryInstance.activeSelf) trajectoryInstance.SetActive(false);
             return;
         }
 
@@ -115,7 +117,7 @@ public class Selector : MonoBehaviour
 
     public void OnClick(InputAction.CallbackContext context)
     {
-        if (context.performed && isPlacing && gameState.IsGameRunning)
+        if (context.performed && isPlacing && gameState.IsGameRunning && !gameState.IsPaused)
         {
             PlaceCar();
         }

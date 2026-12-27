@@ -100,9 +100,9 @@ public class Frog : MonoBehaviour, IDamageable
         SpawnBloodPuddle();
 
         gameState.FrogsKilled++;
-
-        AudioSource.PlayClipAtPoint(ows[Random.Range(0, ows.Length)], Camera.main.transform.position, owVol);
-        AudioSource.PlayClipAtPoint(squishes[Random.Range(0, squishes.Length)], Camera.main.transform.position, squishVol);
+        
+        AudioManager.Instance.PlaySFXRandom(ows, owVol);
+        AudioManager.Instance.PlaySFXRandom(squishes, squishVol);
         
 
         float multiplier = 1f + (0.20f * money.Level);

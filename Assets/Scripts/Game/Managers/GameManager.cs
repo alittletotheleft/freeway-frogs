@@ -17,16 +17,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CommunityStat heal;
     // [SerializeField] private CommunityStat maxHealth;
     [SerializeField] private CommunityStat money;
+    [SerializeField] private CarButtonsList carButtonsList;
     private FrogsManager frogsManager;
     private UIManager uIManager;
     private UpgradesManager upgradesManager;
     private Coroutine moneyRoutine;
-
+    private int frogLevelTally = 0;
+    
     private void Start()
     {
         frogsManager = GetComponentInChildren<FrogsManager>();
         uIManager = GetComponentInChildren<UIManager>();
         upgradesManager = GetComponentInChildren<UpgradesManager>();
+        if (carButtonsList == null) carButtonsList = GetComponentInChildren<CarButtonsList>();
 
         gameState.IsGameRunning = false;
         moneyRoutine = null;
@@ -43,9 +46,11 @@ public class GameManager : MonoBehaviour
         gameState.Money = startingMoney;
         gameState.Waves = 0;
         gameState.FrogLevel = 0;
+        frogLevelTally = 0;
         gameState.FrogsKilled = 0;
     
         gameState.IsGameOver = false;
+        gameState.IsPaused = false; 
         gameState.IsGameRunning = true;
         StartNextWave();
     }
@@ -68,6 +73,10 @@ public class GameManager : MonoBehaviour
         if (uIManager != null)
             uIManager.ShowWaveBanner(gameState.Waves);
 
+        // Reset all car button cooldowns for the new wave
+        if (carButtonsList != null)
+            carButtonsList.ResetAllCooldowns();
+
         if (moneyRoutine == null)
             moneyRoutine = StartCoroutine(GenerateMoney());
     }
@@ -83,7 +92,6 @@ public class GameManager : MonoBehaviour
             moneyRoutine = null;
         }
     }
-
     
     private IEnumerator GenerateMoney()
     {
@@ -130,7 +138,8 @@ public class GameManager : MonoBehaviour
         if (gameState.State != State.Upgrades)
             return;
 
-        gameState.FrogLevel++;
+        frogLevelTally++;
+        gameState.FrogLevel = frogLevelTally / 3;
         StartNextWave();
     }
 }
